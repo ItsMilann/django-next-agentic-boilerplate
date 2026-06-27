@@ -42,7 +42,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
 
   celery_worker:
     build:
@@ -59,7 +58,7 @@ services:
         condition: service_started
       redis:
         condition: service_healthy
-    command: celery -A config worker --loglevel=info
+    entrypoint: ["/app/scripts/celery-worker.sh"]
 
   celery_beat:
     build:
@@ -76,7 +75,7 @@ services:
         condition: service_started
       redis:
         condition: service_healthy
-    command: celery -A config beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    entrypoint: ["/app/scripts/celery-beat.sh"]
 
   frontend:
     build:

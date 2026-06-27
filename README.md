@@ -33,6 +33,8 @@ make lint
 - `docker/`: non-root multi-stage application images and Nginx reverse proxy.
 - `.github/workflows/`: backend/frontend CI and GHCR-to-VPS deployment.
 
+Backend process startup lives in `backend/scripts/`. Gunicorn worker/timeout values and Celery concurrency can be tuned with the variables documented in the environment templates, without editing Compose commands.
+
 The access token lives only in browser memory. The rotating refresh token is an HttpOnly cookie and is never exposed to JavaScript. API responses use one envelope and frontend responses are validated with Zod.
 
 ## Production deployment
